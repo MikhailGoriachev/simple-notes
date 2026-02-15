@@ -1,0 +1,387 @@
+{
+  "yaakVersion": "2026.1.2",
+  "yaakSchema": 4,
+  "timestamp": "2026-02-15T08:57:18.144058957",
+  "resources": {
+    "workspaces": [
+      {
+        "model": "workspace",
+        "id": "wk_W4w2bsxtSg",
+        "createdAt": "2026-01-31T18:04:12.600770884",
+        "updatedAt": "2026-01-31T18:04:12.600771490",
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "Yaak",
+        "encryptionKeyChallenge": null,
+        "settingValidateCertificates": true,
+        "settingFollowRedirects": true,
+        "settingRequestTimeout": 0,
+        "settingDnsOverrides": []
+      }
+    ],
+    "environments": [
+      {
+        "model": "environment",
+        "id": "ev_hvAuQUuV2d",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "createdAt": "2026-01-31T18:04:12.833697742",
+        "updatedAt": "2026-02-11T09:52:11.599198701",
+        "name": "Global Variables",
+        "public": false,
+        "base": true,
+        "parentModel": "workspace",
+        "parentId": null,
+        "variables": [
+          {
+            "enabled": true,
+            "name": "host",
+            "value": "http://localhost:8080/api/v1",
+            "id": "N5zcr9s3uV"
+          },
+          {
+            "enabled": true,
+            "name": "access_token",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxODU1NzI5OS0xNGQ4LTQ4ODUtYmZlMS1kNGRkZWQ4MWJmMDgiLCJlbWFpbCI6Im1pc2hhQGdtYWlsLmNvbSIsImlhdCI6MTc3MDgwMzUxNSwiZXhwIjoxNzcwODg5OTE1fQ.az26I-ahjpRyeEsYe_c9V-PMOOzxr1hVWyyC_tOAC7A",
+            "id": "Tdi7KiNPC2"
+          }
+        ],
+        "color": null,
+        "sortPriority": 0.0
+      }
+    ],
+    "folders": [
+      {
+        "model": "folder",
+        "id": "fl_SizA6hKsvi",
+        "createdAt": "2026-02-01T16:38:38.140428477",
+        "updatedAt": "2026-02-01T16:38:38.140429769",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "notes",
+        "sortPriority": -1769963918139.0
+      },
+      {
+        "model": "folder",
+        "id": "fl_VwvSCynRjB",
+        "createdAt": "2026-01-31T18:26:03.726400341",
+        "updatedAt": "2026-01-31T18:26:19.626720278",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "auth",
+        "sortPriority": 1000.0
+      }
+    ],
+    "httpRequests": [
+      {
+        "model": "http_request",
+        "id": "rq_DVn2ipeNna",
+        "createdAt": "2026-02-02T07:28:42.646649386",
+        "updatedAt": "2026-02-02T07:29:03.520306755",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_VwvSCynRjB",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": ""
+        },
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "logout",
+        "sortPriority": 1000.004,
+        "url": "${[ host ]}/auth/logout",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_9UQEx28SNL",
+        "createdAt": "2026-02-02T07:24:47.916116965",
+        "updatedAt": "2026-02-02T07:26:37.897559594",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_VwvSCynRjB",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"password\": \"88888888\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "RingE7QKkF"
+          }
+        ],
+        "method": "PATCH",
+        "name": "update-password",
+        "sortPriority": 1000.003,
+        "url": "${[ host ]}/auth/update-password",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_nXtL7nQtKH",
+        "createdAt": "2026-02-02T05:23:59.786225075",
+        "updatedAt": "2026-02-11T12:41:55.542293776",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_SizA6hKsvi",
+        "authentication": {
+          "disabled": false,
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"title\": \"First note!!!\",\n  \"content\": \"This is my first note\"\n}"
+        },
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "DELETE",
+        "name": "delete",
+        "sortPriority": 0.004,
+        "url": "${[ host ]}/note/23607f5d-664b-404f-890e-a4a8ab232b7f",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_5JXdhqpstL",
+        "createdAt": "2026-02-01T18:52:52.597995489",
+        "updatedAt": "2026-02-02T05:23:31.521035247",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_SizA6hKsvi",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"title\": \"First note!!!\",\n  \"content\": \"This is my first note\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "FQdnddTEfY"
+          }
+        ],
+        "method": "PUT",
+        "name": "update",
+        "sortPriority": 0.003,
+        "url": "${[ host ]}/note/c9b48be1-7465-454c-9437-1e3be5a2b0e9",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_UhAc7h5Pkh",
+        "createdAt": "2026-02-01T16:57:52.516904931",
+        "updatedAt": "2026-02-01T16:59:11.211913168",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_SizA6hKsvi",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"title\": \"First note\",\n  \"content\": \"This is my first note\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "FQdnddTEfY"
+          }
+        ],
+        "method": "POST",
+        "name": "create",
+        "sortPriority": 0.002,
+        "url": "${[ host ]}/note",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_kArb4A6kU3",
+        "createdAt": "2026-02-01T16:49:52.659590152",
+        "updatedAt": "2026-02-01T19:27:58.887194182",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_SizA6hKsvi",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzY3NjdkZC0wMTY0LTQxMTEtOWJlYy01ODEwMGRhMDBmOWEiLCJlbWFpbCI6Im1pc2hhQGdtYWlsLmNvbSIsImlhdCI6MTc2OTkyODI2NSwiZXhwIjoxNzcwNTMzMDY1fQ.zxVSFJk_7qPPglSUeZP5y5XQdgB1rIa3sTeMooIT8RI\"\n}"
+        },
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "find-one",
+        "sortPriority": 0.001,
+        "url": "${[ host ]}/note/c9b48be1-7465-454c-9437-1e3be5a2b0e9?page=1&limit=10",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_z2nDVfPcsu",
+        "createdAt": "2026-02-01T16:38:45.548181170",
+        "updatedAt": "2026-02-01T16:48:42.971631194",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_SizA6hKsvi",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzY3NjdkZC0wMTY0LTQxMTEtOWJlYy01ODEwMGRhMDBmOWEiLCJlbWFpbCI6Im1pc2hhQGdtYWlsLmNvbSIsImlhdCI6MTc2OTkyODI2NSwiZXhwIjoxNzcwNTMzMDY1fQ.zxVSFJk_7qPPglSUeZP5y5XQdgB1rIa3sTeMooIT8RI\"\n}"
+        },
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "find-many",
+        "sortPriority": 0.0,
+        "url": "${[ host ]}/note?page=1&limit=10",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_Nbbwrsd8pp",
+        "createdAt": "2026-02-01T07:41:09.556626228",
+        "updatedAt": "2026-02-01T07:46:56.068834664",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_VwvSCynRjB",
+        "authentication": {
+          "key": "authorization",
+          "value": "${[ access_token ]}"
+        },
+        "authenticationType": "apikey",
+        "body": {
+          "text": "{\n  \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzY3NjdkZC0wMTY0LTQxMTEtOWJlYy01ODEwMGRhMDBmOWEiLCJlbWFpbCI6Im1pc2hhQGdtYWlsLmNvbSIsImlhdCI6MTc2OTkyODI2NSwiZXhwIjoxNzcwNTMzMDY1fQ.zxVSFJk_7qPPglSUeZP5y5XQdgB1rIa3sTeMooIT8RI\"\n}"
+        },
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "profile",
+        "sortPriority": 1000.002,
+        "url": "${[ host ]}/auth/profile",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_RzhrswR6qM",
+        "createdAt": "2026-01-31T18:26:28.458019628",
+        "updatedAt": "2026-02-03T13:05:25.110542765",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_VwvSCynRjB",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzY3NjdkZC0wMTY0LTQxMTEtOWJlYy01ODEwMGRhMDBmOWEiLCJlbWFpbCI6Im1pc2hhQGdtYWlsLmNvbSIsImlhdCI6MTc3MDAxNzI2MSwiZXhwIjoxNzcwNjIyMDYxfQ.Y1ew3sF8aAkJ1mq8zfG72DCzolV_KIs_imIaxwbUK1Y\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "kxAP7Sg2fC"
+          }
+        ],
+        "method": "POST",
+        "name": "refresh-token",
+        "sortPriority": 1000.001,
+        "url": "${[ host ]}/auth/refresh-token",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_2hqm6rDN5i",
+        "createdAt": "2026-01-31T18:19:53.513785804",
+        "updatedAt": "2026-02-08T18:15:44.521825361",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_VwvSCynRjB",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"email\": \"misha@gmail.com\",\n  \"password\": \"aA123456\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "kxAP7Sg2fC"
+          }
+        ],
+        "method": "POST",
+        "name": "login",
+        "sortPriority": 0.0,
+        "url": "${[ host ]}/auth/login",
+        "urlParameters": []
+      },
+      {
+        "model": "http_request",
+        "id": "rq_jrHQH34UyD",
+        "createdAt": "2026-01-31T18:05:26.441191282",
+        "updatedAt": "2026-01-31T18:26:21.952966232",
+        "workspaceId": "wk_W4w2bsxtSg",
+        "folderId": "fl_VwvSCynRjB",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"name\": \"Mikhail\",\n  \"email\": \"misha@gmail.com\",\n  \"password\": \"aA123456\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "kxAP7Sg2fC"
+          }
+        ],
+        "method": "POST",
+        "name": "registry",
+        "sortPriority": 1000.0,
+        "url": "${[ host ]}/auth/registry",
+        "urlParameters": []
+      }
+    ],
+    "grpcRequests": [],
+    "websocketRequests": []
+  }
+}

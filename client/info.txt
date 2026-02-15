@@ -1,0 +1,25 @@
+lib/
+ ├─ core/
+ │   ├─ error/
+ │   ├─ network/
+ │   │   └─ dio_client.dart
+ │   └─ env/
+ │
+ ├─ domain/
+ │   ├─ entities/
+ │   ├─ repositories/
+ │   └─ usecases/
+ │
+ ├─ data/
+ │   ├─ datasources/
+ │   │   └─ notes_remote_datasource.dart
+ │   ├─ models/
+ │   ├─ repositories/
+ │   └─ mappers/
+ │
+ ├─ presentation/
+ │   ├─ pages/
+ │   ├─ widgets/
+ │   └─ controllers/ (или providers)
+ │
+ └─ main.dart
