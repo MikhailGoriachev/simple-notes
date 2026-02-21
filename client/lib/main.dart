@@ -1,4 +1,4 @@
-import 'package:client/features/auth/presentation/pages/auth_gate.dart';
+import 'package:client/app/auth_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

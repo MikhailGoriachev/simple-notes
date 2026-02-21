@@ -1,29 +1,36 @@
-import 'package:client/features/auth/entities/auth_user.dart';
+import 'package:client/features/user/domain/entities/user.dart';
 
-sealed class AuthState {
-  const AuthState();
+enum AuthStatus {
+  initial, //
+  authenticated,
+  unauthenticated,
 }
 
-class AuthInitial extends AuthState {
-  const AuthInitial();
-}
+class AuthState {
+  final AuthStatus status;
+  final bool isLoading;
+  final String? loginError;
+  final User? user;
 
-class AuthLoading extends AuthState {
-  const AuthLoading();
-}
+  const AuthState({
+    required this.status,
+    this.isLoading = false,
+    this.loginError,
+    this.user,
+  });
 
-class AuthAuthenticated extends AuthState {
-  final AuthUser user;
+  factory AuthState.initial() => const AuthState(status: AuthStatus.initial);
 
-  const AuthAuthenticated(this.user);
-}
-
-class AuthUnauthenticated extends AuthState {
-  const AuthUnauthenticated();
-}
-
-class AuthError extends AuthState {
-  final String message;
-
-  const AuthError(this.message);
+  AuthState copyWith({
+    AuthStatus? status,
+    bool? isLoading,
+    String? loginError,
+    bool clearError = false,
+    User? user,
+  }) => AuthState(
+    status: status ?? this.status,
+    isLoading: isLoading ?? this.isLoading,
+    loginError: clearError ? null : loginError ?? this.loginError,
+    user: user ?? this.user,
+  );
 }

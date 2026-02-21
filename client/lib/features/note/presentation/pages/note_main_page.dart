@@ -1,3 +1,4 @@
+import 'package:client/features/auth/di/auth_state_providers.dart';
 import 'package:client/features/note/di/note_providers.dart';
 import 'package:client/features/note/domain/entities/note_delete_request.dart';
 import 'package:client/features/note/presentation/pages/note_form_page.dart';
@@ -59,7 +60,37 @@ class _NotesPageState extends ConsumerState<NotesPage> {
     final state = ref.watch(noteListProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Notes')),
+      appBar: AppBar(
+        title: const Text('Notes'),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              final confirmed = await showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('Logout'),
+                  content: const Text('Are you sure you want to logout?'),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: const Text('Cancel'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      child: const Text('Logout'),
+                    ),
+                  ],
+                ),
+              );
+
+              if (confirmed == true) {
+                ref.read(authNotifyProvider.notifier).logout();
+              }
+            },
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
       body: ListView.builder(
         controller: _scrollController,
         itemCount: state.data.length + (state.hasMore ? 1 : 0),

@@ -12,16 +12,14 @@ class AuthGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(authNotifyProvider);
 
-    return switch (state) {
-      AuthInitial() || AuthLoading() => const Scaffold(
+    return switch (state.status) {
+      AuthStatus.initial => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       ),
 
-      AuthUnauthenticated() => const AuthLoginPage(),
+      AuthStatus.unauthenticated => const AuthLoginPage(),
 
-      AuthAuthenticated() => const NotesPage(),
-
-      AuthError(:final message) => Scaffold(body: Center(child: Text(message))),
+      AuthStatus.authenticated => const NotesPage(),
     };
   }
 }

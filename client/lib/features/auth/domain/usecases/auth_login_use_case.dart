@@ -1,4 +1,4 @@
-import 'package:client/features/auth/entities/auth_user.dart';
+import 'package:client/features/auth/domain/entities/auth_user.dart';
 import 'package:client/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthLoginUseCase {
@@ -10,9 +10,6 @@ class AuthLoginUseCase {
     required String email, //
     required String password,
   }) {
-    return repository.login(
-      email: email, //
-      password: password,
-    );
+    return repository.login(email: email, password: password);
   }
 }

@@ -1,7 +1,8 @@
 import 'package:client/core/auth/auth_token_storage.dart';
 import 'package:client/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:client/features/auth/data/models/auth_login_request_dto.dart';
-import 'package:client/features/auth/entities/auth_user.dart';
+import 'package:client/features/auth/data/models/auth_registry_request_dto.dart';
+import 'package:client/features/auth/domain/entities/auth_user.dart';
 import 'package:client/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dio/dio.dart';
 
@@ -38,6 +39,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> logout() async {
+    await remoteDataSource.logout();
     await tokenStorage.clear();
   }
 
@@ -61,5 +63,27 @@ class AuthRepositoryImpl implements AuthRepository {
       await tokenStorage.clear();
       return null;
     }
+  }
+
+  @override
+  Future<AuthUser> registry({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final dto = AuthRegistryRequestDto(
+      name: name, //
+      email: email,
+      password: password,
+    );
+
+    final response = await remoteDataSource.registry(dto);
+
+    await tokenStorage.saveTokens(
+      accessToken: response.accessToken, //
+      refreshToken: response.refreshToken,
+    );
+
+    return response.user;
   }
 }
